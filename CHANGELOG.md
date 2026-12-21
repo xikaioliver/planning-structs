@@ -12,7 +12,9 @@ Negative examples and partially observed states, for ROSAME 0.4.0.
 
 ### Added
 - `Trace.negatives` (optional): one list per state of actions known not to be applicable in that
-  state. A single (state, action) pair is a trace with one state and no actions.
+  state. A negative example on its own (a state and an action not applicable in it) is a trace
+  with just that state, no executed actions and the action in `negatives`:
+  `Trace(objects, [state], [], negatives=[[action]])`.
 - `PartialState({atom: probability})`: a partially observed state. Listed atoms have their
   probability (1 known true, 0 known false); every other atom is unknown.
 - States may also be `None` (nothing known), and NaN in a vector state marks an unknown entry.

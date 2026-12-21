@@ -71,8 +71,10 @@ class Trace:
 
     Optional:
     negatives          T + 1 lists, one per state: actions known NOT to be applicable in that state
-                       (same forms as `actions`). A single (state, action) pair is a trace with one
-                       state and no actions: Trace(objects, [state], [], negatives=[[action]]).
+                       (same forms as `actions`). A negative example on its own (a state and an
+                       action not applicable in it) is a trace with just that state, no executed
+                       actions and the action in `negatives`:
+                       Trace(objects, [state], [], negatives=[[action]]).
     proposition_order  the atoms naming the entries of vector states, in the data's order.
     action_order       the actions that integer actions refer to, in the data's order.
 
