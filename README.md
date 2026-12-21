@@ -11,7 +11,7 @@ pip install planning-structs
 ## Overview
 
 ```python
-from planning_structs import Domain, Instance, ActionModel, Trace
+from planning_structs import Domain, Instance, ActionModel, Trace, PartialState
 
 # A domain: types (single inheritance), predicates and action schemas with typed parameters.
 domain = Domain(types=[("room", None), ("device", None), ("switch", "device")],
@@ -46,6 +46,14 @@ trace = Trace(objects=[("r1", "room"), ("r2", "room")],
               actions=[0],
               proposition_order=["(robot-at r1)", "(robot-at r2)"],
               action_order=["(move r1 r2)", "(move r2 r1)"])
+
+# Partially observed states and negative examples: a PartialState gives probabilities only for the
+# atoms it lists (others unknown); None knows nothing; `negatives` lists, per state, actions known
+# NOT to be applicable there.
+trace = Trace(objects=[("r1", "room"), ("r2", "room")],
+              states=[["(robot-at r1)"], PartialState({"(robot-at r2)": 1})],
+              actions=["(move r1 r2)"],
+              negatives=[["(move r2 r1)"], []])
 ```
 
 ## Conventions

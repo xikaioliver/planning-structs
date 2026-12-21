@@ -7,7 +7,7 @@ from importlib.metadata import PackageNotFoundError, version
 from planning_structs.action_model import ActionModel, Literal
 from planning_structs.domain import ActionSchema, Domain, Predicate, Type
 from planning_structs.instance import Action, Instance, Object, Proposition
-from planning_structs.trace import Trace
+from planning_structs.trace import PartialState, Trace
 
 try:
     __version__ = version("planning-structs")
@@ -15,4 +15,4 @@ except PackageNotFoundError:          # running from a source checkout without i
     __version__ = "0.0.0+unknown"
 
 __all__ = ["Type", "Predicate", "ActionSchema", "Domain", "Object", "Proposition", "Action", "Instance",
-           "ActionModel", "Literal", "Trace", "__version__"]
+           "ActionModel", "Literal", "Trace", "PartialState", "__version__"]

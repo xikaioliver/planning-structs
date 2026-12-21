@@ -6,6 +6,21 @@ All notable changes to this package are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-21
+
+Negative examples and partially observed states, for ROSAME 0.4.0.
+
+### Added
+- `Trace.negatives` (optional): one list per state of actions known not to be applicable in that
+  state. A single (state, action) pair is a trace with one state and no actions.
+- `PartialState({atom: probability})`: a partially observed state. Listed atoms have their
+  probability (1 known true, 0 known false); every other atom is unknown.
+- States may also be `None` (nothing known), and NaN in a vector state marks an unknown entry.
+- `Trace.num_negatives`.
+
+Existing state forms keep their meaning (unlisted atoms have probability 0), so existing code is
+unaffected.
+
 ## [0.2.0] - 2026-11-06
 
 ### Added
